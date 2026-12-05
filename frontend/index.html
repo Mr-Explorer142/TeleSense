@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="TeleSense analyzes telecom customer feedback, sentiment, and complaint categories."
+    />
+    <meta name="theme-color" content="#4f46e5" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("telesense-theme");
+          var dark =
+            stored === "dark" ||
+            (!stored &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          if (dark) {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (error) {
+          /* ignore unavailable storage */
+        }
+      })();
+    </script>
+    <title>TeleSense — Telecom Feedback Analytics</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

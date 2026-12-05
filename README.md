@@ -16,6 +16,8 @@ The goal is to help a telecom team answer questions such as:
 - **Paginated feedback listing** — filter by category, sentiment, and date range; newest first.
 - **Analytics summary** — total count, sentiment split with percentages, category counts, negative rate per category, and the top complaint category.
 - **Analytics trends** — daily feedback counts and daily negative rate with optional date range.
+- **React dashboard** — interactive pages for analytics charts, single-item analysis, and feedback browsing with filters and CSV upload.
+- **Dark mode** — sun/moon theme toggle in the navbar, persisted in `localStorage`, and initialized from the operating system preference.
 - **Synthetic seed script** — generates realistic sample telecom feedback for demos and testing.
 - **Database-backed health check**.
 - **Automated tests** — fast, no MySQL or model downloads required.
@@ -25,7 +27,8 @@ The goal is to help a telecom team answer questions such as:
 | Layer | Technology |
 | --- | --- |
 | API | FastAPI, Uvicorn |
-| Language | Python 3.11+ |
+| Frontend | React 19, Vite, Tailwind CSS, Recharts, Axios, React Router |
+| Language | Python 3.11+, JavaScript |
 | Database | MySQL 8 (via SQLAlchemy + PyMySQL) |
 | Analytics | pandas |
 | ML | Hugging Face Transformers, PyTorch (CPU) |
@@ -51,6 +54,12 @@ scripts/
   try_ml.py            # quick ML sanity check
   seed_data.py         # synthetic sample data seeder
 tests/                 # pytest suite
+frontend/              # React dashboard (Vite)
+  src/
+    pages/             # Dashboard, Analyze, Feedback
+    components/        # Navbar, theme toggle, cards, states, icons
+    services/api.js    # Axios layer for every backend endpoint
+    theme.jsx          # Light/dark theme provider with persistence
 ```
 
 ## Setup
@@ -129,6 +138,46 @@ Then open:
 - Health check: <http://127.0.0.1:8000/health>
 
 The first run downloads the Hugging Face models, which can take a while depending on your connection. The models are cached locally for later runs.
+
+## Running the Frontend
+
+The React dashboard lives in `frontend/` and runs separately from the FastAPI backend. The Python `.venv` is not used for frontend commands.
+
+Requirements: Node.js 20.19+ (or 22.12+) and npm.
+
+**1. Start the backend** from the project root in one terminal:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
+```
+
+**2. Start the frontend** in a second terminal:
+
+```powershell
+cd frontend
+npm install
+Copy-Item .env.example .env
+npm run dev
+```
+
+On macOS / Linux, copy the env file with `cp .env.example .env`.
+
+**3. Open** <http://localhost:5173>.
+
+The frontend reads its API base URL from `frontend/.env`:
+
+```dotenv
+VITE_API_URL=http://localhost:8000
+```
+
+The backend allows CORS from `http://localhost:5173`, so use that address rather than `127.0.0.1` for the frontend. Restart the frontend after changing `.env`.
+
+For a production build:
+
+```powershell
+npm run build
+npm run preview
+```
 
 ## Seeding Synthetic Data
 
