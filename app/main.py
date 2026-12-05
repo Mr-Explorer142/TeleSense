@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from app import models  # noqa: F401 - registers models with SQLAlchemy metadata
 from app.config import settings
 from app.database import Base, engine, get_db
+from app.routers.feedback import router as feedback_router
 from app.services.ml import ml_service
 
 
@@ -26,6 +27,7 @@ app = FastAPI(
     description="Telecom customer feedback analyzer.",
     lifespan=lifespan,
 )
+app.include_router(feedback_router)
 
 
 @app.get("/health", tags=["system"])
