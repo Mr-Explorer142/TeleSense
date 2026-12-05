@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -43,3 +43,40 @@ class FeedbackBatchResponse(BaseModel):
     skipped: int = Field(ge=0)
     skipped_rows: list[BatchSkippedRow]
     summary: BatchSummary
+
+
+class SentimentSplitItem(BaseModel):
+    sentiment: str
+    count: int = Field(ge=0)
+    percentage: float = Field(ge=0, le=100)
+
+
+class CategoryCountItem(BaseModel):
+    category: str
+    count: int = Field(ge=0)
+
+
+class CategoryNegativeRateItem(BaseModel):
+    category: str
+    total_count: int = Field(ge=0)
+    negative_count: int = Field(ge=0)
+    negative_rate: float = Field(ge=0, le=100)
+
+
+class AnalyticsSummaryResponse(BaseModel):
+    total_feedback: int = Field(ge=0)
+    sentiment_split: list[SentimentSplitItem]
+    category_counts: list[CategoryCountItem]
+    negative_rate_by_category: list[CategoryNegativeRateItem]
+    top_complaint_category: str | None = None
+
+
+class DailyTrendPoint(BaseModel):
+    date: date
+    total_count: int = Field(ge=0)
+    negative_count: int = Field(ge=0)
+    negative_rate: float = Field(ge=0, le=100)
+
+
+class AnalyticsTrendsResponse(BaseModel):
+    points: list[DailyTrendPoint]
