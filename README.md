@@ -22,6 +22,20 @@ The goal is to help a telecom team answer questions such as:
 - **Database-backed health check**.
 - **Automated tests** — fast, no MySQL or model downloads required.
 
+## Screenshots
+
+### Dashboard
+
+**[Insert Dashboard screenshot here]**
+
+### Analyze
+
+**[Insert Analyze screenshot here]**
+
+### Feedback
+
+**[Insert Feedback screenshot here]**
+
 ## Tech Stack
 
 | Layer | Technology |
