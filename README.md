@@ -26,15 +26,18 @@ The goal is to help a telecom team answer questions such as:
 
 ### Dashboard
 
-**[Insert Dashboard screenshot here]**
+<img width="980" height="903" alt="Screenshot 2026-12-07 212157" src="https://github.com/user-attachments/assets/6855b669-caf9-4234-a2b5-c4bda53fbf61" />
+
 
 ### Analyze
 
-**[Insert Analyze screenshot here]**
+<img width="1515" height="765" alt="Screenshot 2026-12-07 212533" src="https://github.com/user-attachments/assets/df2380d1-64ac-4c16-a29c-ce86bf56b846" />
+
 
 ### Feedback
 
-**[Insert Feedback screenshot here]**
+<img width="1329" height="901" alt="Screenshot 2026-12-07 212610" src="https://github.com/user-attachments/assets/f136c572-d0e5-40f9-b8e3-00fac0d3b71c" />
+
 
 ## Tech Stack
 
